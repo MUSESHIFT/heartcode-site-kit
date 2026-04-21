@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Portfolio — Alexis Monette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream: #f4f4f4;
+    --cream-deep: #EDE3CF;
+    --lavender: #B8A4D4;
+    --lavender-deep: #6B4F8C;
+    --highlighter: #DBFF00;
+    --neon-orange: #FF5B1F;
+    --ink: #1A1614;
+    --ink-soft: #3D3530;
+    --chrome-1: #E8E4DD;
+    --chrome-2: #B8B0A6;
+    --chrome-3: #7A746B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Pixelify Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+    line-height: 1.5;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' /%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+  }
+
+  .container { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+
+  /* TOPBAR */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--ink); color: var(--cream);
+    padding: 10px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .topbar a { color: var(--cream); text-decoration: none; transition: color 0.15s; }
+  .topbar a:hover { color: var(--highlighter); }
+  .topbar-left { display: flex; gap: 18px; align-items: center; }
+  .topbar-dot {
+    width: 8px; height: 8px;
+    background: var(--highlighter);
+    border-radius: 50%;
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  .topbar-nav { display: flex; gap: 24px; }
+  .topbar-nav a.active { color: var(--highlighter); }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  /* HERO */
+  .hero {
+    padding: 80px 0 40px;
+  }
+  .hero-title {
+    font-size: clamp(48px, 8vw, 100px);
+    font-weight: 700;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+  }
+  .hero-title em {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--lavender-deep);
+  }
+
+  /* SECTION */
+  .section {
+    padding: 48px 0;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--lavender-deep);
+    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::before { content: ""; width: 24px; height: 2px; background: var(--lavender-deep); }
+
+  .section-title {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 32px;
+    line-height: 1;
+  }
+  .section-title em { font-family: 'Fraunces', serif; font-weight: 400; font-style: italic; color: var(--lavender-deep); }
+
+  /* GRID */
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .project-card {
+    text-decoration: none;
+    color: var(--ink);
+    display: block;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .project-card:hover {
+    transform: translate(-3px, -3px);
+  }
+  .project-card:hover .project-img-wrap {
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+
+  .project-img-wrap {
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 2px;
+    transition: box-shadow 0.2s;
+  }
+
+  .project-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .project-name {
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 10px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .project-type {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--chrome-3);
+    margin-top: 4px;
+    font-variant: small-caps;
+  }
+
+  /* FOOTER */
+  .footer {
+    padding: 40px 0;
+    margin-top: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-left {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--chrome-3);
+    line-height: 2;
+  }
+  .footer-left a { color: var(--ink); text-decoration: none; }
+  .footer-left a:hover { color: var(--neon-orange); }
+
+  .footer-right {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--chrome-3);
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 960px) {
+    .project-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 700px) {
+    .project-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  }
+  @media (max-width: 600px) {
+    .container { padding: 0 16px; }
+    .topbar { padding: 10px 16px; font-size: 10px; }
+    .topbar-nav { gap: 14px; }
+    .hero { padding: 48px 0 24px; }
+  }
+
+
+
+
+
+
+/* ═══ HOME PARITY v2 — monospace body, per-letter ransom on titles ═══ */
+@font-face { font-family: 'Pixelify Sans'; src: url('/fonts/PixelifySans.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'VT323'; src: url('/fonts/VT323-Regular.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Silkscreen'; src: url('/fonts/Silkscreen-Bold.ttf') format('truetype'); font-display: swap; font-weight: 700; }
+@font-face { font-family: 'Space Mono'; src: url('/fonts/SpaceMono-Regular.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Press Start 2P'; src: url('/fonts/PressStart2P-Regular.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Upheaval TT (BRK)'; src: url('/fonts/upheavtt.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Alagard'; src: url('/fonts/alagard.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'KiwiSoda'; src: url('/fonts/KiwiSoda.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Pixellari'; src: url('/fonts/Pixellari.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'rainyhearts'; src: url('/fonts/rainyhearts.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'VCR OSD Mono'; src: url('/fonts/VCR_OSD_MONO_1.001.ttf') format('truetype'); font-display: swap; }
+
+:root {
+  --cream: #fefefe !important;
+  --cream-deep: #fefefe !important;
+  --cream-deeper: #fefefe !important;
+  --ink: #1A1614 !important;
+  --ink-soft: #3D3530 !important;
+  --lavender: #1A1614 !important;
+  --lavender-deep: #1A1614 !important;
+  --lavender-soft: #1A1614 !important;
+}
+
+body {
+  background: #fefefe !important;
+  color: #1A1614 !important;
+  font-family: 'Space Mono', 'JetBrains Mono', monospace !important;
+  line-height: 1.6;
+}
+body * {
+  font-family: 'Space Mono', 'JetBrains Mono', monospace;
+  font-style: normal;
+}
+/* body-text defaults — force ink + kill italic / serif anywhere */
+p, li, a, span, dd, dt, figcaption, td, th, small, label, input, textarea, button, div {
+  font-family: 'Space Mono', 'JetBrains Mono', monospace !important;
+  font-style: normal !important;
+  color: #1A1614;
+}
+
+/* TITLES — JS ransomify() per-letter injects its own font/color per span.
+   Parent just sets size + ink fallback so the layout reserves space. */
+h1, h2, h3, .hero-title, .section-title, .tagline, .project-header h1 {
+  font-family: 'Pixelify Sans', 'Space Mono', monospace !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  color: #1A1614 !important;
+  letter-spacing: 0.02em;
+}
+.section-title em, .hero-title em, h1 em, h2 em, h3 em {
+  font-family: 'Pixelify Sans', 'Space Mono', monospace !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  color: inherit;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: inherit !important;
+  -webkit-text-stroke: 0 !important;
+  filter: none !important;
+}
+/* per-letter ransom spans inherit inline styles from JS */
+.rc {
+  display: inline-block;
+  line-height: 1;
+  white-space: nowrap;
+  padding: 0 0.04em;
+}
+
+/* topbar — locked to home style */
+.topbar, .topbar *, .topbar a { font-family: 'Space Mono', 'JetBrains Mono', monospace !important; }
+.topbar { background: #1A1614 !important; color: #F5EFE3 !important; border-bottom: 2px solid #DBFF00 !important; }
+.topbar a { color: #F5EFE3 !important; }
+.topbar a:hover, .topbar-nav a.active { color: #DBFF00 !important; }
+.topbar-dot { background: #DBFF00 !important; }
+
+  /* ═══ FPO TILES — solid, per-word color, no motion ═══ */
+  .fpo-tile {
+    width: 100%;
+    aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+    padding: 22px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .fpo-tile .fpo-label {
+    position: relative; z-index: 2;
+    max-width: 92%;
+    font-size: clamp(16px, 2.2vw, 26px);
+    line-height: 1.2;
+    font-weight: 700;
+    font-family: 'Pixelify Sans', monospace;
+    word-break: keep-all;
+    overflow-wrap: normal;
+  }
+  .fpo-tile .fpo-label .word {
+    display: inline-block;
+    white-space: nowrap;
+    margin: 0 5px;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .fpo-tile[data-p="cream"]   { background: #fefefe; }
+  .fpo-tile[data-p="deep"]    { background: #EDE3CF; }
+  .fpo-tile[data-p="ink"]     { background: #1A1614; }
+  .fpo-tile[data-p="pink"]    { background: #ff1493; }
+  .fpo-tile[data-p="yellow"]  { background: #DBFF00; }
+  .fpo-tile[data-p="mint"]    { background: #00ffcc; }
+  .fpo-tile[data-p="lilac"]   { background: #C8A2F8; }
+  .fpo-tile[data-p="lavender"]{ background: #6B4F8C; }
+  .fpo-tile[data-p="rose"]    { background: #FFE4EF; }
+  .fpo-tile[data-p="orange"]  { background: #FF6B35; }
+  .fpo-tile[data-p="cyan"]    { background: #89CFF0; }
+  .fpo-tile[data-p="magenta"] { background: #ff00cc; }
+  .fpo-tile[data-p="grape"]   { background: #9B30FF; }
+
+  /* ═══ BRAND FILTER CHIPS + CURATE MODE ═══ */
+  .brand-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 22px; }
+  .brand-filter button {
+    font-family: 'Pixelify Sans', monospace;
+    font-size: 13px; letter-spacing: 0.06em;
+    padding: 7px 14px;
+    border: 1.5px solid var(--ink);
+    background: var(--cream);
+    color: var(--ink);
+    cursor: pointer; border-radius: 99px;
+  }
+  .brand-filter button:hover { background: var(--highlighter); }
+  .brand-filter button.on { background: var(--ink); color: var(--highlighter); }
+  .project-card.hidden-by-filter { display: none; }
+  .project-card.hidden-by-curate { display: none; }
+  /* edit mode: show hide/show toggle on each card */
+  body.edit-mode .project-card { position: relative; }
+  body.edit-mode .tile-curate {
+    position: absolute; top: 6px; right: 6px; z-index: 10;
+    background: #1A1614; color: #DBFF00;
+    border: 1.5px solid #DBFF00;
+    padding: 3px 8px;
+    font-family: 'Pixelify Sans', monospace; font-size: 10px;
+    cursor: pointer; border-radius: 2px;
+  }
+  body.edit-mode .project-card.hidden-by-curate {
+    display: block !important;
+    opacity: .35;
+    outline: 2px dashed var(--pink);
+  }
+  body.edit-mode .tile-curate.hidden { background: #ff1493; color: #fff; border-color: #fff; }
+  body.edit-mode .curate-status {
+    position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+    background: #DBFF00; color: #1A1614;
+    border: 2px solid #1A1614;
+    padding: 6px 14px; font-family: 'Pixelify Sans', monospace; font-size: 12px;
+    box-shadow: 3px 3px 0 #1A1614; z-index: 200;
+  }
+  body.edit-mode .curate-status a { color: #ff1493; margin-left: 8px; text-decoration: underline; cursor: pointer; }
+</style>
+
+<style id="am-no-widow-scope">
+  .project-name, .project-type, .fpo-label { text-wrap: pretty; }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="topbar-dot"></div>
+    <a href="/">Alexis Monette</a>
+  </div>
+  <nav class="topbar-nav">
+    <a href="/">Home</a>
+    <a href="/am-portfolio.html" class="active">Portfolio</a>
+    <a href="/am-about.html">About</a>
+    <a href="/am-contact.html">Contact</a>
+    <a href="/am-review.html" style="color:#DBFF00">Review Box</a>
+    <a href="/am-review-all.html" style="color:#DBFF00">Review All ✦</a>
+  </nav>
+</div>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1 class="hero-title">The <em>work.</em></h1>
+  </div>
+
+  <!-- THE WORK -->
+  <section class="section" id="work">
+    <div class="section-label">Client Work</div>
+    <h2 class="section-title">Creative leadership for the world's most <em>iconic</em> brands.</h2>
+
+    <div class="project-grid">
+      <a class="project-card" data-brand="uwg" data-slug="uwg-ai-ethics" href="/am-uwg-ai-ethics.html">
+        <div class="project-img-wrap fpo-tile"><div class="fpo-label">UWG
+AI Ethics &amp; Innovation</div></div>
+        <div class="project-name">UWG · AI Ethics &amp; Innovation</div>
+        <div class="project-type">AI Governance · Policy · Training</div>
+      </a>
+      <a class="project-card" data-brand="nwm" data-slug="nwm-belonging-moments" href="/am-nwm-belonging-moments.html">
+        <div class="project-img-wrap fpo-tile"><div class="fpo-label">NWM
+Belonging &amp; Impact</div></div>
+        <div class="project-name">NWM — Belonging &amp; Impact</div>
+        <div class="project-type">Multicultural Creative System · 32 Moments</div>
+      </a>
+      <a class="project-card" data-brand="nwm" data-slug="nwm-podcast" href="/am-nwm-podcast.html">
+        <div class="project-img-wrap"><img src="/portfolio-img/nwm-podcast/hero.jpg" alt="NWM · A Better Way to Money" loading="lazy" /></div>
+        <div class="project-name">NWM · A Better Way to Money</div>
+        <div class="project-type">Podcast Identity · Season 3</div>
+      </a>
+      <a class="project-card" data-brand="ford" data-slug="ford-2h-2025" href="/am-ford-2h-2025.html">
+        <div class="project-img-wrap"><img src="/portfolio-img/ford-2h-2025/hero.jpg" alt="Ford · 2H 2025 Creative" loading="lazy" /></div>
+        <div class="project-name">Ford · 2H 2025 Creative</div>
+        <div class="project-type">National Brand Platform · 2025</div>
+      </a>
+      <a class="project-card" data-brand="ford" data-slug="ford-explorer-2025" href="/am-ford-explorer-2025.html">
+        <div class="project-img-wrap fpo-tile"><div class="fpo-label">25MY Ford Explorer
+Endless Exploration</div></div>
+        <div class="project-name">25MY Ford Explorer</div>
+        <div class="project-type">National 360 Launch — Endless Exploration</div>
+      </a>
+      <a class="project-card" data-brand="alachroma" data-slug="alachroma-b6c47" href="/am-alachroma-b6c47.html">
+        <div class="project-img-wrap"><img src="/portfolio-img/thumbs/alachroma.png" alt="Alachroma" loading="lazy" /></div>
+        <div class="project-name">Alachroma Hair Artistry</div>
+        <div class="project-type">Brand Development</div>
+      </a>
+      <a class="project-card" data-brand="alachroma" data-slug="unscripted" href="/am-unscripted.html">
+        <div class="project-img-wrap"><img src="/am-gallery/unscripted/BINDER%20BOOK%20FINAL%20NON%20SPREAD.indd%206.jpg" alt="UNSCRIPTED" loading="lazy" /></div>
+        <div class="project-name">UNSCRIPTED</div>
+        <div class="project-type">ALACHROMA Event + Methodology + Binder</div>
+      </a>
+      <a class="project-card" data-brand="pernod" data-slug="pernod-cowboy-bhm" href="/am-pernod-cowboy-bhm.html">
+        <div class="project-img-wrap fpo-tile"><div class="fpo-label">Cowboy Noir
+BHM 2025</div></div>
+        <div class="project-name">Pernod Ricard · Cowboy Noir BHM</div>
+        <div class="project-type">BHM 2025 Poster System</div>
+      </a>
+      <a class="project-card" data-brand="pernod" data-slug="pernod-black-brunch" href="/am-pernod-black-brunch.html">
+        <div class="project-img-wrap fpo-tile"><div class="fpo-label">Absolut
+Black Brunch</div></div>
+        <div class="project-name">Pernod Ricard · Absolut Black Brunch</div>
+        <div class="project-type">Atlanta Stakeholder Event</div>
+      </a>
+      <a class="project-card" data-brand="pernod" data-slug="pernod-nbmbaa" href="/am-pernod-nbmbaa.html">
+        <div class="project-img-wrap fpo-tile"><div class="fpo-label">PRUSA
+NBMBAA Event</div></div>
+        <div class="project-name">Pernod Ricard · NBMBAA Event</div>
+        <div class="project-type">National Black MBA Association</div>
+      </a>
+      <a class="project-card" data-brand="pernod" data-slug="pernod-detroit-drops" href="/am-pernod-detroit-drops.html">
+        <div class="project-img-wrap fpo-tile"><div class="fpo-label">PRUSA Wolverine
+Detroit · 313</div></div>
+        <div class="project-name">Pernod Ricard · Detroit Drops</div>
+        <div class="project-type">6 Radio Remotes · 3 Stations · 8 Weeks</div>
+      </a>
+      <a class="project-card" data-brand="tdbank" data-slug="tdbank-alicias-story" href="/am-tdbank-alicias-story.html">
+        <div class="project-img-wrap"><img src="/portfolio-img/tdbank-alicias-story/hero.jpg" alt="TD Bank · Alicia's Story" loading="lazy" /></div>
+        <div class="project-name">TD Bank · Alicia's Story</div>
+        <div class="project-type">Power of Community — Short Film</div>
+      </a>
+      <a class="project-card" data-brand="ford" data-slug="ford-essence-d2exg" href="/am-ford-essence-d2exg.html">
+        <div class="project-img-wrap"><img src="/portfolio-img/thumbs/ford-essence.png" alt="Ford Essence Fest" loading="lazy" /></div>
+        <div class="project-name">Ford @ EssenceFest 2024</div>
+        <div class="project-type">360 Campaign + Event</div>
+      </a>
+      <a class="project-card" data-brand="ford" data-slug="ford-explorer" href="/am-ford-explorer.html">
+        <div class="project-img-wrap"><img src="/portfolio-img/thumbs/ford-explorer.jpg" alt="Ford Explorer" loading="lazy" /></div>
+        <div class="project-name">Ford Explorer — Dare to Discover</div>
+        <div class="project-type">National 360 Campaign (2024)</div>
+      </a>
+      <a class="project-card" data-brand="maybelline" data-slug="stormreid-htxxc" href="/am-stormreid-htxxc.html">
+        <div class="project-img-wrap"><img src="/portfolio-img/thumbs/storm-reid.png" alt="Storm Reid X Maybelline" loading="lazy" /></div>
+        <div class="project-name">Storm Reid X Maybelline</div>
+        <div class="project-type">Global 360 Campaign</div>
+      </a>
+      <a class="project-card" data-brand="maybelline" data-slug="marvelxmny-cr53t" href="/am-marvelxmny-cr53t.html">
+        <div class="project-img-wrap"><img src="/portfolio-img/thumbs/marvel.jpg" alt="Marvel X Maybelline" loading="lazy" /></div>
+        <div class="project-name">Marvel X Maybelline</div>
+        <div class="project-type">Global 360 Campaign</div>
+      </a>
+      <a class="project-card" data-brand="ford" data-slug="ford-out-the-trunk" href="/am-ford-out-the-trunk.html">
+        <div class="project-img-wrap"><img src="/portfolio-img/ford-out-the-trunk/hero.png" alt="Ford · Out The Trunk (BMM)" loading="lazy" /></div>
+        <div class="project-name">Ford · Out The Trunk (BMM)</div>
+        <div class="project-type">Black Music Month Social Series · 2023</div>
+      </a>
+      <a class="project-card" data-brand="ford" data-slug="ford-hbcu-2023" href="/am-ford-hbcu-2023.html">
+        <div class="project-img-wrap"><img src="/portfolio-img/ford-hbcu-2023/hero.jpg" alt="Ford × HBCU · Accelerating Brilliance" loading="lazy" /></div>
+        <div class="project-name">Ford × HBCU · Accelerating Brilliance</div>
+        <div class="project-type">Campus Activation Program · 2023</div>
+      </a>
+      <a class="project-card" data-brand="ford" data-slug="fordf-150launch" href="/am-fordf-150launch.html">
+        <div class="project-img-wrap"><img src="/portfolio-img/thumbs/ford-f150.png" alt="Ford F-150" loading="lazy" /></div>
+        <div class="project-name">Ford F-150</div>
+        <div class="project-type">National 360 Campaign</div>
+      </a>
+      <a class="project-card" data-brand="ford" data-slug="fordf-toughdna-fda9t" href="/am-fordf-toughdna-fda9t.html">
+        <div class="project-img-wrap"><img src="/portfolio-img/thumbs/ford-toughdna.png" alt="Ford Tough DNA" loading="lazy" /></div>
+        <div class="project-name">Ford Tough DNA</div>
+        <div class="project-type">National 360 Campaign</div>
+      </a>
+      <a class="project-card" data-brand="maybelline" data-slug="mnynyfw-9nlhy" href="/am-mnynyfw-9nlhy.html">
+        <div class="project-img-wrap"><img src="/portfolio-img/thumbs/nyfw.jpg" alt="Maybelline NYFW" loading="lazy" /></div>
+        <div class="project-name">Maybelline NYFW 2019</div>
+        <div class="project-type">National Digital Campaign</div>
+      </a>
+      <a class="project-card" data-brand="maybelline" data-slug="falsies-surreal-3psn5" href="/am-falsies-surreal-3psn5.html">
+        <div class="project-img-wrap"><img src="/portfolio-img/thumbs/falsies-surreal.png" alt="Falsies Surreal" loading="lazy" /></div>
+        <div class="project-name">Falsies Surreal Mascara</div>
+        <div class="project-type">Global 360 Campaign</div>
+      </a>
+      <a class="project-card" data-brand="maybelline" data-slug="superstay24h-mmltg" href="/am-superstay24h-mmltg.html">
+        <div class="project-img-wrap"><img src="/portfolio-img/thumbs/superstay.jpg" alt="Super Stay 24H" loading="lazy" /></div>
+        <div class="project-name">Super Stay 24H Foundation</div>
+        <div class="project-type">Global 360 Campaigns</div>
+      </a>
+      <a class="project-card" data-brand="maybelline" data-slug="mny-dsny-6tf8n" href="/am-mny-dsny-6tf8n.html">
+        <div class="project-img-wrap"><img src="/portfolio-img/thumbs/disney.jpg" alt="Disney X MNY" loading="lazy" /></div>
+        <div class="project-name">Disney X MNY Electric Parade</div>
+        <div class="project-type">Product Launch, Asia</div>
+      </a>
+      <a class="project-card" data-brand="maybelline" data-slug="fit-me-china-p6ftd" href="/am-fit-me-china-p6ftd.html">
+        <div class="project-img-wrap"><img src="/portfolio-img/thumbs/fit-me-china.jpg" alt="Fit Me China" loading="lazy" /></div>
+        <div class="project-name">Fit Me China</div>
+        <div class="project-type">360 Campaign, Asia</div>
+      </a>
+      <a class="project-card" data-brand="maybelline" data-slug="tattoobrowgel-4b9s2" href="/am-tattoobrowgel-4b9s2.html">
+        <div class="project-img-wrap"><img src="/portfolio-img/thumbs/tattoo-brow-gel.jpg" alt="Tattoo Brow Gel" loading="lazy" /></div>
+        <div class="project-name">Tattoo Brow Gel</div>
+        <div class="project-type">Global 360 Launch</div>
+      </a>
+      <a class="project-card" data-brand="maybelline" data-slug="tattoobrowpen-8fc4m" href="/am-tattoobrowpen-8fc4m.html">
+        <div class="project-img-wrap"><img src="/portfolio-img/thumbs/tattoo-brow-pen.png" alt="Tattoo Brow Ink Pen" loading="lazy" /></div>
+        <div class="project-name">Tattoo Brow Ink Pen</div>
+        <div class="project-type">Global 360 Campaign</div>
+      </a>
+      <a class="project-card" data-brand="maybelline" data-slug="mny-tattoo-brow-ink-pen-g8a5x" href="/am-mny-tattoo-brow-ink-pen-g8a5x.html">
+        <div class="project-img-wrap"><img src="/portfolio-img/thumbs/age-rewind.png" alt="Instant Age Rewind" loading="lazy" /></div>
+        <div class="project-name">Instant Age Rewind Concealer</div>
+        <div class="project-type">Global 360 Campaign</div>
+      </a>
+      <a class="project-card" data-brand="maybelline" data-slug="colossal-big-shot-mascara-96yzp" href="/am-colossal-big-shot-mascara-96yzp.html">
+        <div class="project-img-wrap"><img src="/portfolio-img/thumbs/big-shot.jpg" alt="Colossal Big Shot" loading="lazy" /></div>
+        <div class="project-name">Colossal Big Shot Mascara</div>
+        <div class="project-type">Global 360 Campaign</div>
+      </a>
+      <a class="project-card" data-brand="maybelline" data-slug="lash-sensational-y6pan" href="/am-lash-sensational-y6pan.html">
+        <div class="project-img-wrap"><img src="/portfolio-img/thumbs/lash-sensational.png" alt="Lash Sensational" loading="lazy" /></div>
+        <div class="project-name">Lash Sensational Mascara</div>
+        <div class="project-type">Global 360 Campaigns</div>
+      </a>
+      <a class="project-card" data-brand="gotham" data-slug="schools-out-d7kzp" href="/am-schools-out-d7kzp.html">
+        <div class="project-img-wrap"><img src="/portfolio-img/thumbs/apothic.jpg" alt="Apothic Wine" loading="lazy" /></div>
+        <div class="project-name">Apothic Wine</div>
+        <div class="project-type">Art Direction</div>
+      </a>
+      <a class="project-card" data-brand="gotham" data-slug="sterling-abyyh" href="/am-sterling-abyyh.html">
+        <div class="project-img-wrap"><img src="/portfolio-img/thumbs/kay-jared.jpg" alt="Kay + Jared Jewelers" loading="lazy" /></div>
+        <div class="project-name">Kay + Jared Jewelers</div>
+        <div class="project-type">Art Direction</div>
+      </a>
+      <a class="project-card" data-brand="gotham" data-slug="essie-22cbf" href="/am-essie-22cbf.html">
+        <div class="project-img-wrap"><img src="/portfolio-img/thumbs/essie.jpg" alt="Essie" loading="lazy" /></div>
+        <div class="project-name">Essie Retro Revival</div>
+        <div class="project-type">Art Direction</div>
+      </a>
+      <a class="project-card" data-brand="gotham" data-slug="strivectin-e6drj" href="/am-strivectin-e6drj.html">
+        <div class="project-img-wrap"><img src="/portfolio-img/thumbs/strivectin.jpg" alt="StriVectin" loading="lazy" /></div>
+        <div class="project-name">StriVectin</div>
+        <div class="project-type">Art Direction + Web Design</div>
+      </a>
+      <a class="project-card" data-brand="gotham" data-slug="identity-design-fyehc" href="/am-identity-design-fyehc.html"><div class="project-img-wrap"><img src="/portfolio-img/thumbs/branding.jpeg" alt="Brand Development" loading="lazy" /></div><div class="project-name">Brand Development</div><div class="project-type">Freelance Projects</div></a>
+      <a class="project-card" data-brand="gotham" data-slug="samsung-b7z86" href="/am-samsung-b7z86.html">
+        <div class="project-img-wrap"><img src="/portfolio-img/thumbs/samsung.jpg" alt="Samsung" loading="lazy" /></div>
+        <div class="project-name">Samsung</div>
+        <div class="project-type">Art Direction</div>
+      </a>
+      <a class="project-card" data-brand="gotham" data-slug="carlson-lclp3" href="/am-carlson-lclp3.html">
+        <div class="project-img-wrap"><img src="/portfolio-img/thumbs/carlson.jpg" alt="Radisson Hotel Group" loading="lazy" /></div>
+        <div class="project-name">Radisson Hotel Group</div>
+        <div class="project-type">Art Direction</div>
+      </a>
+      <a class="project-card" data-brand="gotham" data-slug="global-haircare-ec8db" href="/am-global-haircare-ec8db.html">
+        <div class="project-img-wrap"><img src="/portfolio-img/thumbs/vidal-sassoon.png" alt="Vidal Sassoon" loading="lazy" /></div>
+        <div class="project-name">Vidal Sassoon</div>
+        <div class="project-type">Art Direction</div>
+      </a>
+      <a class="project-card" data-brand="gotham" data-slug="global-soap-77tad" href="/am-global-soap-77tad.html">
+        <div class="project-img-wrap"><img src="/portfolio-img/thumbs/ivory.jpg" alt="Ivory" loading="lazy" /></div>
+        <div class="project-name">Ivory Soap</div>
+        <div class="project-type">Art Direction</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- THE LAB -->
+  <section class="section" id="lab">
+    <div class="section-label">The Lab</div>
+    <h2 class="section-title">Personal projects + creative infrastructure.</h2>
+
+    
+    <div class="brand-filter" id="brandFilter">
+      <button class="on" data-b="all">All</button>
+      <button data-b="ford">Ford</button>
+      <button data-b="maybelline">Maybelline</button>
+      <button data-b="pernod">Pernod Ricard</button>
+      <button data-b="nwm">Northwestern Mutual</button>
+      <button data-b="alachroma">ALACHROMA</button>
+      <button data-b="tdbank">TD Bank</button>
+      <button data-b="uwg">UWG</button>
+      <button data-b="gotham">Beauty @ Gotham</button>
+    </div>
+<div class="project-grid">
+      <a class="project-card" href="/am-cinder.html">
+        <div class="project-img-wrap"><img src="/am-img/cinder-torqueverdant.png" alt="Cinder" loading="lazy" /></div>
+        <div class="project-name">Cinder</div>
+        <div class="project-type">Autonomous AI Agent</div>
+      </a>
+      <a class="project-card" href="/am-heartcode.html">
+        <div class="project-img-wrap"><img src="/am-img/heartcode-rainbow.png" alt="Heart Code" loading="lazy" /></div>
+        <div class="project-name">Heart Code</div>
+        <div class="project-type">Aesthetic Operating System</div>
+      </a>
+      <a class="project-card" href="/am-museshift.html">
+        <div class="project-img-wrap"><img src="/am-img/museshift-infra.png" alt="MuseShift" loading="lazy" /></div>
+        <div class="project-name">MuseShift</div>
+        <div class="project-type">Creative Infrastructure Platform</div>
+      </a>
+      <a class="project-card" href="/am-glyph-engine.html">
+        <div class="project-img-wrap"><img src="/am-img/glyph-01.png" alt="Glyph Engine" loading="lazy" /></div>
+        <div class="project-name">Glyph Engine</div>
+        <div class="project-type">Generative Typography</div>
+      </a>
+      <a class="project-card" href="/am-memory-palace.html">
+        <div class="project-img-wrap"><img src="/am-gallery/screenshots/stela.png" alt="Memory Palace" loading="lazy" /></div>
+        <div class="project-name">Memory Palace</div>
+        <div class="project-type">Vector Memory System</div>
+      </a>
+      <a class="project-card" href="/am-candybrat.html">
+        <div class="project-img-wrap"><img src="/am-img/candybrat-cover.png" alt="Candybrat" loading="lazy" /></div>
+        <div class="project-name">Candybrat</div>
+        <div class="project-type">AI Playground + Pixel World</div>
+      </a>
+      <a class="project-card" href="/am-hobonichi.html">
+        <div class="project-img-wrap"><img src="/am-gallery/screenshots/hob-thermal.png" alt="Hobonichi Weekly" loading="lazy" /></div>
+        <div class="project-name">Hobonichi Weekly</div>
+        <div class="project-type">Printable Planner Tool</div>
+      </a>
+      <a class="project-card" href="/am-cookboy.html">
+        <div class="project-img-wrap"><img src="/am-gallery/screenshots/cookboy.png" alt="Cookboy" loading="lazy" /></div>
+        <div class="project-name">Cookboy</div>
+        <div class="project-type">Restaurant Intelligence Tool</div>
+      </a>
+      <a class="project-card" href="/am-glitterlunch.html">
+        <div class="project-img-wrap"><img src="/am-gallery/screenshots/cardputer.png" alt="Glitterlunch" loading="lazy" /></div>
+        <div class="project-name">Glitterlunch</div>
+        <div class="project-type">API Sandbox + Integrations</div>
+      </a>
+      <a class="project-card" href="/am-automation.html">
+        <div class="project-img-wrap fpo-tile"><div class="fpo-label">Automation
+163 workflows</div></div>
+        <div class="project-name">Automation · Workflow Orchestration</div>
+        <div class="project-type">n8n · Python · cron · systemd</div>
+      </a>
+    </div>
+  </section>
+
+
+</div>
+
+<!-- FOOTER -->
+<div class="container">
+  <footer class="footer">
+    <div class="footer-left">
+      <a href="mailto:avm@alexismonette.com">avm@alexismonette.com</a><br />
+      <a href="https://linkedin.com/in/alexismonette" target="_blank" rel="noopener">LinkedIn</a><br />
+      Boston, Massachusetts
+    </div>
+    <div class="footer-right">
+      Everything contained within this site is the<br />
+      creative property of Alexis Monette.
+    </div>
+  </footer>
+</div>
+
+
+
+<script>
+// Per-letter Heart Code ransom — applies to titles, section-titles, taglines
+(function(){
+  const BRIGHT = ['#ff00ff','#ff0099','#ff00cc','#ff1493','#ff2d6a','#ff3399','#ec4899','#db2777','#ff3300','#ff4400','#dc143c','#e11d48','#ff5555','#ef4444','#ff6600','#ff7700','#ff8800','#ff5500','#f97316','#00c864','#00a84f','#16a34a','#0d9488','#0088cc','#00bfff','#3b82f6','#1e40af','#2563eb','#7c3aed','#6d28d9','#8b5cf6','#9400d3','#aa00ff','#d946ef','#c026d3','#a855f7'];
+  const LIGHT_PASTELS = ['#ff8bb5','#ff9ed2','#c084fc','#d8b4fe','#fca5a5','#fbbf24','#84cc16','#4ade80','#2dd4bf','#60a5fa','#a5b4fc','#f472b6','#fb923c'];
+  const HC_FONTS = ["Pixelify Sans","Space Mono","VT323","Silkscreen","Press Start 2P","Upheaval TT (BRK)","Alagard","KiwiSoda","Pixellari","rainyhearts","VCR OSD Mono"];
+  function ransomify(el) {
+    if (el.dataset.ransom === '1') return; // idempotent
+    const text = el.textContent;
+    el.innerHTML = '';
+    el.dataset.ransom = '1';
+    let last = -1;
+    const tokens = text.split(/(\s+)/);
+    for (const tok of tokens) {
+      if (/^\s+$/.test(tok)) { const sp = document.createElement('span'); sp.innerHTML = '&nbsp;'; sp.style.display = 'inline-block'; sp.style.width = '0.32em'; el.appendChild(sp); continue; }
+      const w = document.createElement('span');
+      w.style.display = 'inline-block';
+      w.style.whiteSpace = 'nowrap';
+      for (const ch of tok) {
+        const s = document.createElement('span');
+        s.className = 'rc';
+        s.textContent = ch;
+        const palette = Math.random() < 0.6 ? BRIGHT : LIGHT_PASTELS;
+        let idx; do { idx = Math.floor(Math.random() * palette.length); } while (idx === last && palette.length > 1); last = idx;
+        s.style.color = palette[idx];
+        s.style.fontFamily = HC_FONTS[Math.floor(Math.random() * HC_FONTS.length)];
+        const scale = Math.random() < 0.15 ? (0.8 + Math.random()*0.15) : (Math.random() < 0.85 ? 0.95 + Math.random()*0.15 : 1.1 + Math.random()*0.2);
+        s.style.fontSize = (scale * 100) + '%';
+        s.style.transform = 'rotate(' + ((Math.random()-0.5)*5) + 'deg)';
+        s.style.display = 'inline-block';
+        w.appendChild(s);
+      }
+      el.appendChild(w);
+    }
+  }
+  function run() {
+    document.querySelectorAll('h1, h2, h3, .hero-title, .section-title, .tagline, .project-header h1').forEach(ransomify);
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+  else setTimeout(run, 300);
+})();
+</script>
+
+
+
+
+
+<script>
+/* FPO tiles — guaranteed unique palette per tile, no motion, no emoji */
+(function(){
+  const HC_FONTS = ['Pixelify Sans','Space Mono','VT323','Silkscreen','Press Start 2P',
+    'Upheaval TT (BRK)','Alagard','KiwiSoda','Pixellari','rainyhearts','VCR OSD Mono',
+    'GothicPixels','PixieAngel','RetroGaming'];
+  const PALETTES = [
+    { bg:'cream',    ink:'dark' },   { bg:'deep',     ink:'dark' },
+    { bg:'ink',      ink:'bright' }, { bg:'pink',     ink:'light' },
+    { bg:'yellow',   ink:'dark' },   { bg:'mint',     ink:'dark' },
+    { bg:'lilac',    ink:'dark' },   { bg:'lavender', ink:'light' },
+    { bg:'rose',     ink:'dark' },   { bg:'orange',   ink:'light' },
+    { bg:'cyan',     ink:'dark' },   { bg:'magenta',  ink:'light' },
+    { bg:'grape',    ink:'bright' },
+  ];
+  const DARK_COLORS   = ['#1A1614','#3D3530','#6B4F8C','#ff1493','#db2777','#0d9488','#2563eb','#9400d3','#ec4899','#dc143c','#c026d3','#ea580c'];
+  const LIGHT_COLORS  = ['#FFE4EF','#DBFF00','#00ffcc','#fbcfe8','#fef3c7','#a5f3fc','#fff','#EDE3CF','#ffe4b5','#f0abfc'];
+  const BRIGHT_COLORS = ['#DBFF00','#00ffcc','#ff1493','#ff00ff','#00bfff','#fbbf24','#84cc16','#c084fc','#ff5500','#aa00ff','#ffd700','#39FF14'];
+  function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+  function shuffle(arr){
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function paint(tile, pal){
+    tile.setAttribute('data-p', pal.bg);
+    const pool = pal.ink === 'dark' ? DARK_COLORS : (pal.ink === 'light' ? LIGHT_COLORS : BRIGHT_COLORS);
+    const label = tile.querySelector('.fpo-label');
+    if (!label) return;
+    const raw = (label.dataset.text || label.textContent).trim();
+    label.dataset.text = raw;
+    label.innerHTML = '';
+    const lines = raw.split(/\r?\n/);
+    lines.forEach((line, li) => {
+      if (li > 0) label.appendChild(document.createElement('br'));
+      const words = line.trim().split(/\s+/).filter(Boolean);
+      words.forEach((w, wi) => {
+        const span = document.createElement('span');
+        span.className = 'word';
+        span.textContent = w;
+        span.style.fontFamily = `'${pick(HC_FONTS)}', monospace`;
+        span.style.color = pick(pool);
+        label.appendChild(span);
+        if (wi < words.length - 1) {
+          /* NBSP between last two words → no one-word widow */
+          const sepChar = (words.length >= 2 && wi === words.length - 2) ? '\u00A0' : ' ';
+          label.appendChild(document.createTextNode(sepChar));
+        }
+      });
+    });
+  }
+
+  function paintAll(){
+    const tiles = Array.from(document.querySelectorAll('.fpo-tile'));
+    // guarantee each tile gets a DIFFERENT palette from every other currently-visible tile
+    const pool = shuffle(PALETTES);
+    tiles.forEach((tile, i) => paint(tile, pool[i % pool.length]));
+  }
+
+  paintAll();
+})();
+</script>
+
+
+<script>
+/* Brand filter + curate (show/hide) mode */
+(function(){
+  const body = document.body;
+  const params = new URLSearchParams(location.search);
+  if (params.get('edit') === '1') body.classList.add('edit-mode');
+
+  const HIDDEN_KEY = 'portfolio.tilesHidden.v1';
+  let hidden = new Set(JSON.parse(localStorage.getItem(HIDDEN_KEY) || '[]'));
+  function saveHidden(){ localStorage.setItem(HIDDEN_KEY, JSON.stringify([...hidden])); }
+  function applyHidden(){
+    document.querySelectorAll('.project-card').forEach(c => {
+      const slug = c.getAttribute('data-slug');
+      c.classList.toggle('hidden-by-curate', slug && hidden.has(slug));
+    });
+  }
+
+  /* Filter chips */
+  const chips = document.querySelectorAll('#brandFilter button');
+  chips.forEach(btn => {
+    btn.addEventListener('click', () => {
+      chips.forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      const want = btn.getAttribute('data-b');
+      document.querySelectorAll('#work .project-card').forEach(c => {
+        const brand = c.getAttribute('data-brand') || 'other';
+        c.classList.toggle('hidden-by-filter', want !== 'all' && brand !== want);
+      });
+    });
+  });
+
+  /* Edit mode toggles + status bar */
+  if (body.classList.contains('edit-mode')) {
+    document.querySelectorAll('.project-card').forEach(c => {
+      const slug = c.getAttribute('data-slug');
+      if (!slug) return;
+      const b = document.createElement('button');
+      b.className = 'tile-curate';
+      b.textContent = hidden.has(slug) ? 'hidden' : 'hide';
+      if (hidden.has(slug)) b.classList.add('hidden');
+      b.addEventListener('click', e => {
+        e.preventDefault(); e.stopPropagation();
+        if (hidden.has(slug)) { hidden.delete(slug); b.textContent = 'hide'; b.classList.remove('hidden'); }
+        else                  { hidden.add(slug);    b.textContent = 'hidden'; b.classList.add('hidden'); }
+        saveHidden(); applyHidden(); updateStatus();
+      });
+      c.appendChild(b);
+    });
+    const status = document.createElement('div');
+    status.className = 'curate-status';
+    status.id = 'curateStatus';
+    status.innerHTML = '<span id="curateCount"></span> <a id="curateExport">export</a> <a id="curateReset">show all</a> <a href="/am-portfolio.html">exit edit</a>';
+    body.appendChild(status);
+    function updateStatus(){
+      document.getElementById('curateCount').textContent = hidden.size + ' hidden';
+    }
+    updateStatus();
+    document.getElementById('curateReset').addEventListener('click', e => {
+      e.preventDefault();
+      if (confirm('show every tile again?')) { hidden = new Set(); saveHidden(); applyHidden();
+        document.querySelectorAll('.tile-curate').forEach(b => { b.textContent = 'hide'; b.classList.remove('hidden'); });
+        updateStatus(); }
+    });
+    document.getElementById('curateExport').addEventListener('click', e => {
+      e.preventDefault();
+      const json = JSON.stringify({hiddenSlugs: [...hidden]}, null, 2);
+      navigator.clipboard.writeText(json).then(() => alert('hide-list copied to clipboard:\n\n' + json));
+    });
+  }
+  applyHidden();
+})();
+</script>
+</body>
+</html>

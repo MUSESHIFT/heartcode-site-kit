@@ -1,0 +1,49 @@
+/* FPO (for-placement-only) tiles — solid palette, per-word ransom labels, no motion.
+   Pair with fpo-tiles.js which assigns data-p and paints the label. */
+
+.fpo-tile {
+  width: 100%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.fpo-tile .fpo-label {
+  position: relative;
+  z-index: 2;
+  max-width: 92%;
+  font-size: clamp(16px, 2.2vw, 26px);
+  line-height: 1.2;
+  font-weight: 700;
+  font-family: 'Pixelify Sans', monospace;
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+
+.fpo-tile .fpo-label .word {
+  display: inline-block;
+  white-space: nowrap;
+  margin: 0 5px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* 13-color solid palette. JS picks one per tile, guarantees uniqueness across tiles. */
+.fpo-tile[data-p="cream"]    { background: #fefefe; }
+.fpo-tile[data-p="deep"]     { background: #EDE3CF; }
+.fpo-tile[data-p="ink"]      { background: #1A1614; }
+.fpo-tile[data-p="pink"]     { background: #ff1493; }
+.fpo-tile[data-p="yellow"]   { background: #DBFF00; }
+.fpo-tile[data-p="mint"]     { background: #00ffcc; }
+.fpo-tile[data-p="lilac"]    { background: #C8A2F8; }
+.fpo-tile[data-p="lavender"] { background: #6B4F8C; }
+.fpo-tile[data-p="rose"]     { background: #FFE4EF; }
+.fpo-tile[data-p="orange"]   { background: #FF6B35; }
+.fpo-tile[data-p="cyan"]     { background: #89CFF0; }
+.fpo-tile[data-p="magenta"]  { background: #ff00cc; }
+.fpo-tile[data-p="grape"]    { background: #9B30FF; }

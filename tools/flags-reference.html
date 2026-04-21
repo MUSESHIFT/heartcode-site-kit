@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flags — Portfolio Review</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=Space+Mono&display=swap");
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--cream:#fefefe;--cream-deep:#EDE3CF;--ink:#1A1614;--ink-soft:#3D3530;--lavender:#6B4F8C;--lavender-soft:#B8A4D4;--highlighter:#DBFF00;--pink:#ff1493;--mint:#00ffcc;--rose:#FFE4EF;--red:#E53935;--green:#2E7D32}
+body{font-family:'Space Mono',monospace;background:var(--cream);color:var(--ink);line-height:1.5;font-size:13px}
+.topbar{position:sticky;top:0;z-index:50;background:var(--ink);color:var(--cream);padding:10px 18px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;display:flex;align-items:center;gap:14px;border-bottom:2px solid var(--highlighter);flex-wrap:wrap}
+.topbar strong{font-family:'Pixelify Sans',sans-serif;letter-spacing:0.02em;text-transform:none;font-size:15px}
+.topbar a{color:var(--cream);text-decoration:none;padding:4px 8px;border-radius:2px}
+.topbar a:hover{background:var(--highlighter);color:var(--ink)}
+.summary{display:flex;gap:18px;padding:14px 18px;background:var(--cream-deep);border-bottom:1.5px solid var(--ink);flex-wrap:wrap}
+.stat{font-family:'Pixelify Sans',sans-serif}
+.stat .n{font-size:22px;color:var(--ink)}
+.stat.open .n{color:var(--red)}
+.stat.done .n{color:var(--green)}
+.stat .l{font-size:10px;color:var(--ink-soft);letter-spacing:.14em;text-transform:uppercase;display:block;margin-top:2px}
+.controls{padding:10px 18px;background:var(--cream);border-bottom:1.5px solid rgba(26,22,20,.1);display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:sticky;top:38px;z-index:40}
+.controls button, .controls input{padding:7px 12px;border:1.5px solid var(--ink);font-family:inherit;font-size:11px;background:#fff;cursor:pointer;border-radius:2px}
+.controls button.primary{background:var(--mint);color:var(--ink);font-family:'Pixelify Sans',sans-serif}
+.controls button:hover{background:var(--highlighter);color:var(--ink)}
+.controls .filter{flex:1;max-width:260px}
+.grid{columns:3 300px;column-gap:16px;padding:18px;max-width:1700px;margin:0 auto}
+.card{border:1.5px solid var(--ink);background:#fff;border-radius:2px;overflow:hidden;box-shadow:3px 3px 0 rgba(26,22,20,.25);position:relative;break-inside:avoid;margin-bottom:16px;display:block}
+.card.status-untouched{border-color:rgba(26,22,20,.35)}
+.card.status-open{border-color:var(--red);box-shadow:3px 3px 0 var(--red)}
+.card.status-resolved{border-color:var(--green);box-shadow:3px 3px 0 var(--green)}
+.card .head{padding:10px 12px;border-bottom:1px solid rgba(26,22,20,.1);display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.card .slug{font-family:'Pixelify Sans',sans-serif;font-size:14px;word-break:break-word}
+.card .badge{font-size:9px;padding:2px 7px;border:1.5px solid var(--ink);border-radius:99px;font-family:'Pixelify Sans',sans-serif;white-space:nowrap;flex-shrink:0}
+.card .badge.b-untouched{background:var(--cream-deep);color:var(--ink-soft)}
+.card .badge.b-open{background:var(--red);color:#fff}
+.card .badge.b-resolved{background:var(--green);color:#fff}
+.card .preview{display:block;width:100%;height:auto;object-fit:contain;background:var(--cream-deep);border-bottom:1px solid rgba(26,22,20,.1)}
+.card .preview-placeholder{display:flex;align-items:center;justify-content:center;color:var(--lavender);font-style:italic;font-size:11px}
+.card .actions{padding:10px 12px;display:flex;gap:6px}
+.card .actions a{flex:1;padding:6px 10px;text-align:center;border:1.5px solid var(--ink);background:var(--cream-deep);font-family:'Pixelify Sans',sans-serif;font-size:11px;color:var(--ink);text-decoration:none;border-radius:2px}
+.card .actions a:hover{background:var(--highlighter)}
+.card .actions button{flex:1;padding:6px 10px;border:1.5px solid var(--ink);background:var(--pink);color:#fff;font-family:'Pixelify Sans',sans-serif;font-size:11px;cursor:pointer;border-radius:2px}
+.card .actions button:hover{background:var(--ink);color:var(--mint)}
+.card .flags-section{padding:10px 12px;background:rgba(245,241,230,.5);border-top:1px solid rgba(26,22,20,.1)}
+.card .flag{padding:8px;background:#fff;border:1px solid rgba(26,22,20,.15);border-radius:2px;margin-bottom:6px;font-size:12px;line-height:1.5;position:relative}
+.card .flag.done{opacity:.55;text-decoration:line-through}
+.card .flag .meta{font-size:9px;color:var(--lavender);letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px;display:flex;justify-content:space-between;align-items:center}
+.card .flag .note{word-break:break-word}
+.card .flag-controls{display:flex;gap:4px;margin-top:4px}
+.card .flag-controls button{padding:3px 8px;font-size:10px;border:1px solid var(--ink);background:var(--cream-deep);cursor:pointer;border-radius:2px;font-family:inherit}
+.card .flag-controls .resolve{background:var(--green);color:#fff}
+.card .flag-controls .reopen{background:var(--cream-deep)}
+.card .flag-controls .delete{background:var(--red);color:#fff}
+.card .new-flag{display:flex;gap:4px;margin-top:6px}
+.card .new-flag input{flex:1;padding:6px 8px;border:1px solid var(--ink);font-family:inherit;font-size:12px;background:#fff}
+.card .new-flag button{padding:6px 12px;border:1px solid var(--ink);background:var(--pink);color:#fff;font-family:'Pixelify Sans',sans-serif;font-size:11px;cursor:pointer;border-radius:2px}
+.modal{position:fixed;inset:40px;background:#fff;border:2px solid var(--ink);z-index:100;padding:20px;overflow:auto;display:none;box-shadow:6px 6px 0 rgba(26,22,20,.35)}
+.modal.show{display:block}
+.modal textarea{width:100%;height:70vh;font-family:'JetBrains Mono',monospace;font-size:11px;padding:10px;border:1px solid var(--ink)}
+.modal .cls{position:absolute;top:8px;right:14px;cursor:pointer;font-size:24px}
+</style></head>
+<body>
+
+<div class="topbar">
+  <strong>flags · page-by-page review</strong>
+  <a href="/am-home.html">Home</a>
+  <a href="/am-portfolio.html">Portfolio</a>
+  <a href="/am-curate.html">Picker</a>
+  <a href="/am-review-all.html">Review-all</a>
+</div>
+
+<div class="summary" id="summary"></div>
+
+<div class="controls">
+  <input class="filter" id="filter" type="text" placeholder="filter slugs or flag text…">
+  <button onclick="filterView('all')">all</button>
+  <button onclick="filterView('open')">only open</button>
+  <button onclick="filterView('resolved')">only resolved</button>
+  <button onclick="filterView('untouched')">only untouched</button>
+  <span style="flex:1"></span>
+  <button class="primary" onclick="exportFlags()">export flags →</button>
+  <button onclick="clearAllFlags()">clear all</button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div class="modal" id="modal">
+  <span class="cls" onclick="document.getElementById('modal').classList.remove('show')">×</span>
+  <h2 style="font-family:'Pixelify Sans',sans-serif;margin-bottom:10px">flags export</h2>
+  <p style="font-size:11px;margin-bottom:10px;color:var(--ink-soft)">Copy + paste to me. I'll work through the open flags and you can mark resolved here as I ship fixes.</p>
+  <textarea id="exportText" readonly></textarea>
+</div>
+
+<script>
+const SLUGS = ["alachroma-b6c47", "automation", "candybrat", "carlson-lclp3", "cinder", "colossal-big-shot-mascara-96yzp", "cookboy", "essie-22cbf", "falsies-surreal-3psn5", "field", "fit-me-china-p6ftd", "ford-2h-2025", "ford-essence-d2exg", "ford-explorer", "ford-explorer-2025", "ford-hbcu-2023", "ford-out-the-trunk", "ford-truck-portfolio", "fordf-150launch", "fordf-toughdna-fda9t", "glitterlunch", "global-haircare-ec8db", "global-soap-77tad", "glyph-engine", "heartcode", "hobonichi", "home-sticker", "identity-design-fyehc", "lash-sensational-y6pan", "marvelxmny-cr53t", "memory-palace", "mny-dsny-6tf8n", "mny-tattoo-brow-ink-pen-g8a5x", "mnynyfw-9nlhy", "moltbook", "museshift", "nwm-belonging-moments", "nwm-podcast", "pernod-bhm-nyc", "pernod-black-brunch", "pernod-cowboy-bhm", "pernod-detroit-drops", "pernod-nbmbaa", "project-template", "samsung-b7z86", "schools-out-d7kzp", "sterling-abyyh", "stormreid-htxxc", "strivectin-e6drj", "superstay24h-mmltg", "tattoobrowgel-4b9s2", "tattoobrowpen-8fc4m", "tdbank-alicias-story", "uwg-ai-ethics"];
+let flags = JSON.parse(localStorage.getItem('portfolio.flags.v1') || '{}');
+let viewMode = 'all';
+
+function pageStatus(slug){
+  const list = flags[slug] || [];
+  if (list.length === 0) return 'untouched';
+  if (list.some(f => f.status === 'open')) return 'open';
+  return 'resolved';
+}
+
+function persist(){ localStorage.setItem('portfolio.flags.v1', JSON.stringify(flags)); render(); }
+
+function addFlag(slug, note){
+  if (!note.trim()) return;
+  if (!flags[slug]) flags[slug] = [];
+  flags[slug].push({ id: Date.now()+Math.random().toString(36).slice(2,6), note: note.trim(), status: 'open', created_at: new Date().toISOString() });
+  persist();
+}
+
+function toggleFlag(slug, id){
+  const f = (flags[slug]||[]).find(x => x.id === id);
+  if (!f) return;
+  f.status = f.status === 'open' ? 'resolved' : 'open';
+  if (f.status === 'resolved') f.resolved_at = new Date().toISOString();
+  persist();
+}
+
+function deleteFlag(slug, id){
+  if (!confirm('delete this flag?')) return;
+  flags[slug] = (flags[slug]||[]).filter(x => x.id !== id);
+  if (flags[slug].length === 0) delete flags[slug];
+  persist();
+}
+
+function clearAllFlags(){
+  if (!confirm('wipe ALL flags? this cannot be undone.')) return;
+  flags = {}; persist();
+}
+
+function exportFlags(){
+  const open = [];
+  for (const slug of Object.keys(flags)) {
+    for (const f of flags[slug]) {
+      open.push({ page: slug, status: f.status, note: f.note, created: f.created_at, resolved: f.resolved_at || null });
+    }
+  }
+  document.getElementById('exportText').value = JSON.stringify(open, null, 2);
+  document.getElementById('modal').classList.add('show');
+}
+
+function filterView(mode){ viewMode = mode; render(); }
+
+function render(){
+  renderSummary();
+  renderGrid();
+}
+
+function renderSummary(){
+  let openCount = 0, resolvedCount = 0, untouchedCount = 0;
+  for (const slug of SLUGS){
+    const s = pageStatus(slug);
+    if (s === 'open') openCount++;
+    else if (s === 'resolved') resolvedCount++;
+    else untouchedCount++;
+  }
+  const totalFlags = Object.values(flags).reduce((a,b)=>a+b.length, 0);
+  const totalOpenFlags = Object.values(flags).flat().filter(f => f.status==='open').length;
+  document.getElementById('summary').innerHTML = `
+    <div class="stat open"><span class="n">${openCount}</span><span class="l">pages w/ open flags</span></div>
+    <div class="stat done"><span class="n">${resolvedCount}</span><span class="l">pages all resolved</span></div>
+    <div class="stat"><span class="n">${untouchedCount}</span><span class="l">pages untouched</span></div>
+    <div class="stat"><span class="n">${totalOpenFlags}</span><span class="l">total open flags</span></div>
+    <div class="stat"><span class="n">${totalFlags - totalOpenFlags}</span><span class="l">total resolved flags</span></div>
+  `;
+}
+
+function renderGrid(){
+  const filterText = document.getElementById('filter').value.toLowerCase();
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  for (const slug of SLUGS){
+    const s = pageStatus(slug);
+    if (viewMode !== 'all' && viewMode !== s) continue;
+    const list = flags[slug] || [];
+    if (filterText && !slug.toLowerCase().includes(filterText) && !list.some(f => f.note.toLowerCase().includes(filterText))) continue;
+
+    const card = document.createElement('div');
+    card.className = `card status-${s}`;
+    const badgeLabel = s === 'untouched' ? 'untouched' : s === 'open' ? `${list.filter(f=>f.status==='open').length} open` : 'all resolved';
+    card.innerHTML = `
+      <div class="head">
+        <div class="slug">${slug}</div>
+        <div class="badge b-${s}">${badgeLabel}</div>
+      </div>
+      <img class="preview" src="/portfolio-img/${slug}/hero.jpg" onerror="this.onerror=null;this.src='/portfolio-img/${slug}/hero.png'" loading="lazy" alt="">
+      <div class="actions">
+        <a href="/am-${slug}.html" target="_blank">view page ↗</a>
+        <button onclick="promptFlag('${slug}')">+ flag</button>
+      </div>
+      ${list.length ? '<div class="flags-section">' + list.map(f => `
+        <div class="flag ${f.status==='resolved'?'done':''}">
+          <div class="meta">
+            <span>${new Date(f.created_at).toLocaleDateString()} · ${f.status}</span>
+            <span></span>
+          </div>
+          <div class="note">${f.note.replace(/</g,'&lt;')}</div>
+          <div class="flag-controls">
+            <button class="${f.status==='open'?'resolve':'reopen'}" onclick="toggleFlag('${slug}','${f.id}')">${f.status==='open'?'mark resolved':'reopen'}</button>
+            <button class="delete" onclick="deleteFlag('${slug}','${f.id}')">delete</button>
+          </div>
+        </div>
+      `).join('') + '</div>' : ''}
+      <div style="padding:8px 12px;background:rgba(245,241,230,.5);${list.length?'':'border-top:1px solid rgba(26,22,20,.1)'}">
+        <div class="new-flag">
+          <input type="text" placeholder="add a flag…" id="newflag-${slug}" onkeydown="if(event.key==='Enter'){const v=this.value;this.value='';addFlag('${slug}',v);}">
+          <button onclick="const i=document.getElementById('newflag-${slug}');addFlag('${slug}',i.value);i.value='';">+</button>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  }
+}
+
+function promptFlag(slug){
+  const input = document.getElementById(`newflag-${slug}`);
+  if (input) { input.focus(); input.scrollIntoView({block:'center'}); }
+}
+
+document.getElementById('filter').addEventListener('input', render);
+render();
+</script>
+</body></html>

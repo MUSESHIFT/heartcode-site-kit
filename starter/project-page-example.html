@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Alachroma — Alexis Monette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream: #f4f4f4;
+    --cream-deep: #EDE3CF;
+    --lavender: #B8A4D4;
+    --lavender-deep: #6B4F8C;
+    --highlighter: #DBFF00;
+    --neon-orange: #FF5B1F;
+    --ink: #1A1614;
+    --ink-soft: #3D3530;
+    --chrome-1: #E8E4DD;
+    --chrome-2: #B8B0A6;
+    --chrome-3: #7A746B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Pixelify Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' /%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+  }
+
+  .container { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+
+  /* TOPBAR */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--ink); color: var(--cream);
+    padding: 10px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .topbar a { color: var(--cream); text-decoration: none; transition: color 0.15s; }
+  .topbar a:hover { color: var(--highlighter); }
+  .topbar-left { display: flex; gap: 18px; align-items: center; }
+  .topbar-dot {
+    width: 8px; height: 8px;
+    background: var(--highlighter);
+    border-radius: 50%;
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  .topbar-nav { display: flex; gap: 24px; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  
+
+  /* PROJECT HEADER */
+  .project-header {
+    padding: 48px 0 24px;
+  }
+
+  .project-header-meta {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--lavender-deep);
+    margin-bottom: 16px;
+    display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  }
+
+  .project-header-meta span {
+    background: var(--cream-deep);
+    padding: 5px 12px;
+    border: 1.5px solid var(--ink);
+    border-radius: 2px;
+  }
+
+  .project-header h1 {
+    font-size: clamp(40px, 7vw, 80px);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    margin-bottom: 16px;
+  }
+
+  .project-header .tagline {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: clamp(20px, 3vw, 30px);
+    color: var(--lavender-deep);
+    line-height: 1.3;
+  }
+
+  /* SECTION */
+  .section {
+    padding: 40px 0;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--lavender-deep);
+    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::before { content: ""; width: 24px; height: 2px; background: var(--lavender-deep); }
+
+  .section-title {
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+    line-height: 1.1;
+  }
+  .section-title em { font-family: 'Fraunces', serif; font-weight: 400; font-style: italic; color: var(--lavender-deep); }
+
+  /* INFO PANEL */
+  .info-panel {
+    background: var(--cream-deep);
+    border: 2px solid var(--ink);
+    border-radius: 2px;
+    padding: 24px;
+    margin-top: 16px;
+  }
+
+  .info-row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--ink-soft);
+    align-items: start;
+  }
+  .info-row:last-child { border: none; }
+
+  .info-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--chrome-3);
+    font-weight: 700;
+    padding-top: 2px;
+  }
+
+  .info-value {
+    font-size: 15px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  /* BODY TEXT */
+  .body-text {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--ink-soft);
+    max-width: 800px;
+  }
+
+  /* GALLERY */
+  .gallery-grid { columns: 3; column-gap: 16px; }
+
+  .gallery-item { break-inside: avoid; margin: 0 0 16px; overflow: hidden; border: 2px solid var(--ink); border-radius: 2px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; display: block; }
+  .gallery-item:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+
+  .gallery-item img { width: 100%; height: auto; display: block; }
+
+  /* LIGHTBOX */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26, 22, 20, 0.95);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    cursor: pointer;
+  }
+  .lightbox.active { display: flex; }
+
+  .lightbox img {
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+    border: 2px solid var(--cream);
+    border-radius: 2px;
+  }
+
+  .lightbox-close {
+    position: fixed;
+    top: 20px; right: 24px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cream);
+    background: none;
+    border: 1.5px solid var(--cream);
+    padding: 8px 16px;
+    cursor: pointer;
+    border-radius: 2px;
+    z-index: 201;
+  }
+  .lightbox-close:hover { background: var(--cream); color: var(--ink); }
+
+  /* CREDIT */
+  .credit-line {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--chrome-3);
+    padding: 24px 0;
+    line-height: 1.8;
+  }
+
+  /* NAV BOTTOM */
+  .project-nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 32px 0;
+    margin-top: 20px;
+  }
+
+  .project-nav a {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    padding: 10px 20px;
+    border: 2px solid var(--ink);
+    border-radius: 2px;
+    transition: all 0.15s;
+  }
+  .project-nav a:hover {
+    background: var(--ink);
+    color: var(--highlighter);
+    box-shadow: 4px 4px 0 var(--lavender-deep);
+  }
+
+  /* FOOTER */
+  .footer {
+    padding: 40px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-left {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--chrome-3);
+    line-height: 2;
+  }
+  .footer-left a { color: var(--ink); text-decoration: none; }
+  .footer-left a:hover { color: var(--neon-orange); }
+
+  .footer-right {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--chrome-3);
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 860px) {
+    .gallery-grid { columns: 2; }
+    .info-row { grid-template-columns: 1fr; gap: 4px; }
+  }
+  @media (max-width: 600px) {
+    .container { padding: 0 16px; }
+    .topbar { padding: 10px 16px; font-size: 10px; }
+    .topbar-nav { gap: 14px; }
+    .gallery-grid { columns: 2; column-gap: 10px; }
+  }
+
+
+
+
+
+
+/* ═══ HOME PARITY v2 — monospace body, per-letter ransom on titles ═══ */
+@font-face { font-family: 'Pixelify Sans'; src: url('/fonts/PixelifySans.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'VT323'; src: url('/fonts/VT323-Regular.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Silkscreen'; src: url('/fonts/Silkscreen-Bold.ttf') format('truetype'); font-display: swap; font-weight: 700; }
+@font-face { font-family: 'Space Mono'; src: url('/fonts/SpaceMono-Regular.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Press Start 2P'; src: url('/fonts/PressStart2P-Regular.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Upheaval TT (BRK)'; src: url('/fonts/upheavtt.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Alagard'; src: url('/fonts/alagard.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'KiwiSoda'; src: url('/fonts/KiwiSoda.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Pixellari'; src: url('/fonts/Pixellari.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'rainyhearts'; src: url('/fonts/rainyhearts.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'VCR OSD Mono'; src: url('/fonts/VCR_OSD_MONO_1.001.ttf') format('truetype'); font-display: swap; }
+
+:root {
+  --cream: #fefefe !important;
+  --cream-deep: #fefefe !important;
+  --cream-deeper: #fefefe !important;
+  --ink: #1A1614 !important;
+  --ink-soft: #3D3530 !important;
+  --lavender: #1A1614 !important;
+  --lavender-deep: #1A1614 !important;
+  --lavender-soft: #1A1614 !important;
+}
+
+body {
+  background: #fefefe !important;
+  color: #1A1614 !important;
+  font-family: 'Space Mono', 'JetBrains Mono', monospace !important;
+  line-height: 1.6;
+}
+body * {
+  font-family: 'Space Mono', 'JetBrains Mono', monospace;
+  font-style: normal;
+}
+/* body-text defaults — force ink + kill italic / serif anywhere */
+p, li, a, span, dd, dt, figcaption, td, th, small, label, input, textarea, button, div {
+  font-family: 'Space Mono', 'JetBrains Mono', monospace !important;
+  font-style: normal !important;
+  color: #1A1614;
+}
+
+/* TITLES — JS ransomify() per-letter injects its own font/color per span.
+   Parent just sets size + ink fallback so the layout reserves space. */
+h1, h2, h3, .hero-title, .section-title, .tagline, .project-header h1 {
+  font-family: 'Pixelify Sans', 'Space Mono', monospace !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  color: #1A1614 !important;
+  letter-spacing: 0.02em;
+}
+.section-title em, .hero-title em, h1 em, h2 em, h3 em {
+  font-family: 'Pixelify Sans', 'Space Mono', monospace !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  color: inherit;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: inherit !important;
+  -webkit-text-stroke: 0 !important;
+  filter: none !important;
+}
+/* per-letter ransom spans inherit inline styles from JS */
+.rc {
+  display: inline-block;
+  line-height: 1;
+  white-space: nowrap;
+  padding: 0 0.04em;
+}
+
+/* topbar — locked to home style */
+.topbar, .topbar *, .topbar a { font-family: 'Space Mono', 'JetBrains Mono', monospace !important; }
+.topbar { background: #1A1614 !important; color: #F5EFE3 !important; border-bottom: 2px solid #DBFF00 !important; }
+.topbar a { color: #F5EFE3 !important; }
+.topbar a:hover, .topbar-nav a.active { color: #DBFF00 !important; }
+.topbar-dot { background: #DBFF00 !important; }
+
+
+  /* placeholder for empty source sections */
+  .placeholder-note {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    color: var(--lavender-deep);
+    font-style: italic;
+    padding: 18px 22px;
+    background: rgba(184,164,212,0.08);
+    border-left: 3px solid var(--lavender-deep);
+    border-radius: 2px;
+  }
+  /* reusable framed hero — full-image visible */
+  
+  
+  
+  
+  
+
+  .hero-frame { max-width: 1180px; margin: 6px auto 0; padding: 0; background: transparent; border: none; box-shadow: none; transform: none; }
+  .hero-frame::before, .hero-frame::after { display: none; content: none; }
+  .hero-img { display: block; width: 100%; max-height: 620px; object-fit: contain; background: #F6F1E6; border: none; border-radius: 2px; }
+  .hero-pending { display: flex; align-items: center; justify-content: center; height: 340px; background: #F6F1E6; color: var(--lavender-deep); font-family: 'Space Mono', monospace; text-align: center; padding: 40px; line-height: 1.6; border: 1px dashed rgba(26,22,20,0.2); }
+  .info-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 28px; }
+  .info-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: var(--cream-deep); border: 1.5px solid var(--ink); border-radius: 2px; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
+  .info-pill .info-pill-label { font-weight: 700; color: var(--lavender-deep); }
+  .info-pill .info-pill-label::after { content: ":"; padding-right: 4px; }
+  .script-block { background: var(--cream-deep) !important; color: var(--ink) !important; border-left: 3px solid var(--lavender-deep); padding: 20px 24px; margin: 14px 0; font-family: 'Space Mono', monospace; font-size: 13px; line-height: 1.7; }
+  .script-block strong { color: var(--lavender-deep) !important; }
+  .script-block em { color: var(--ink) !important; font-style: italic; }
+  .project-header { padding: 48px 0 18px; }
+  .section { padding: 36px 0; }
+</style>
+
+<style id="am-no-widows">
+  /* Widows not allowed anywhere EXCEPT titles. h1/h2/h3 left alone. */
+  .tagline, .body-text p, .project-name, .project-type, .pillar p, .placeholder-note, .info-value, .moments-list li, .fpo-label, .stat-label { text-wrap: pretty; }
+</style>
+</head>
+<body data-project-slug="alachroma-b6c47">
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="topbar-dot"></div>
+    <a href="/">Alexis Monette</a>
+  </div>
+  <nav class="topbar-nav">
+    <a href="/">Home</a>
+    <a href="/am-portfolio.html">Portfolio</a>
+    <a href="/am-about.html">About</a>
+    <a href="/am-contact.html">Contact</a>
+  </nav>
+</div>
+
+
+
+<div class="container">
+
+  <!-- PROJECT HEADER -->
+    <div class="project-header">
+    <div class="project-header-meta">
+      <span>Alachroma Hair Artistry</span>
+      <span>BRAND DEVELOPMENT + DESIGN</span>
+    </div>
+    <h1>Alachroma</h1>
+    <p class="tagline">Alachroma Hair Artistry</p>
+  </div>
+
+  <div class="hero-frame">
+    <img src="/portfolio-img/alachroma-b6c47/ALACHOMA+ICON+ONLY+BLACK.png" alt="Alachroma" class="hero-img" loading="eager" />
+  </div>
+
+  <!-- OVERVIEW -->
+  <section class="section">
+    <div class="section-label">Overview</div>
+    <div class="body-text">
+      <p>ALACHROMA — an independent haircare + color studio brand I built from identity through infrastructure. Visual system, physical identity, and the full digital back-end: booking, intake, payments, shop, education. Built on Squarespace + Square Appointments + Square Online, stitched together so the stylist can run the business end-to-end without manual overhead.</p>
+    </div>
+  </section>
+
+  <section class="section" data-sq-slot="Brand Identity">
+    <div class="section-label">Brand Identity</div>
+    <p class="placeholder-note">Logo, mark, color, typography, applied identity — the visual spine the rest of the system hangs off of.</p>
+  </section>
+
+  <section class="section" data-sq-slot="The Site">
+    <div class="section-label">The Site — alachroma.com</div>
+    <p class="placeholder-note">Live site screenshots: home, about, services, education, gallery. End-to-end user experience.</p>
+  </section>
+
+  <section class="section" data-sq-slot="Booking">
+    <div class="section-label">Booking + Square Appointments</div>
+    <p class="placeholder-note">Booking flow integrated with Square Appointments — service catalog, calendar, stylist assignment, confirmations. Back-end that converts a casual visitor into a confirmed booking without manual scheduling.</p>
+  </section>
+
+  <section class="section" data-sq-slot="Intake">
+    <div class="section-label">Consultation Intake</div>
+    <p class="placeholder-note">Consultation form flow — captures hair history, goals, and expectations before the chair. Feeds prep time down for the stylist and sets the client up with the right service tier.</p>
+  </section>
+
+  <section class="section" data-sq-slot="Shop">
+    <div class="section-label">Shop + Payments</div>
+    <p class="placeholder-note">Product shop with Square payments — inventory, cart, checkout. Recurring orders and retail supported alongside the service business.</p>
+  </section>
+
+  <section class="section" data-sq-slot="Education">
+    <div class="section-label">Education System</div>
+    <p class="placeholder-note">Education pages — how the stylist teaches color theory, hair care routines, and the ALACHROMA approach. Positioned as brand authority.</p>
+  </section>
+
+  <section class="section" data-sq-slot="Stills">
+    <div class="section-label">Stills</div>
+    <p class="placeholder-note">Photography: studio space, product, applied identity in context.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-label">Details</div>
+    <div class="body-text">
+      <p><strong>Role:</strong> Brand design + site build + back-end systems integration.<br>
+      <strong>Stack:</strong> Squarespace (CMS/site), Square Appointments (bookings), Square Online (shop + payments), Squarespace Forms (intake).<br>
+      <strong>Years:</strong> 2023 — ongoing.</p>
+    </div>
+  </section>
+
+
+
+  <!-- CREDIT -->
+  <div class="credit-line">
+    Everything on this page is the creative property of Alexis Monette and respective brand rights holders.
+    </div>
+
+  <!-- PROJECT NAV -->
+            <nav class="project-nav">
+    <a href="/am-portfolio.html">&larr; All Projects</a>
+    <a href="/am-ford-explorer-2025.html">&larr; Prev: 25MY Ford Explorer</a>
+    <a href="/am-unscripted.html">Next: UNSCRIPTED &rarr;</a>
+  </nav>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-left">
+      <a href="mailto:avm@alexismonette.com">avm@alexismonette.com</a><br />
+      <a href="https://linkedin.com/in/alexismonette" target="_blank" rel="noopener">LinkedIn</a><br />
+      Boston, Massachusetts
+    </div>
+    <div class="footer-right">
+      Everything contained within this site is the<br />
+      creative property of Alexis Monette.
+    </div>
+  </footer>
+
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">Close [Esc]</button>
+  <img id="lightbox-img" src="" alt="Enlarged view" />
+</div>
+
+<script>
+  function openLightbox(el) {
+    const src = el.querySelector('img').src;
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeLightbox();
+  });
+</script>
+
+
+
+<script>
+// Per-letter Heart Code ransom — applies to titles, section-titles, taglines
+(function(){
+  const BRIGHT = ['#ff00ff','#ff0099','#ff00cc','#ff1493','#ff2d6a','#ff3399','#ec4899','#db2777','#ff3300','#ff4400','#dc143c','#e11d48','#ff5555','#ef4444','#ff6600','#ff7700','#ff8800','#ff5500','#f97316','#00c864','#00a84f','#16a34a','#0d9488','#0088cc','#00bfff','#3b82f6','#1e40af','#2563eb','#7c3aed','#6d28d9','#8b5cf6','#9400d3','#aa00ff','#d946ef','#c026d3','#a855f7'];
+  const LIGHT_PASTELS = ['#ff8bb5','#ff9ed2','#c084fc','#d8b4fe','#fca5a5','#fbbf24','#84cc16','#4ade80','#2dd4bf','#60a5fa','#a5b4fc','#f472b6','#fb923c'];
+  const HC_FONTS = ["Pixelify Sans","Space Mono","VT323","Silkscreen","Press Start 2P","Upheaval TT (BRK)","Alagard","KiwiSoda","Pixellari","rainyhearts","VCR OSD Mono"];
+  function ransomify(el) {
+    if (el.dataset.ransom === '1') return; // idempotent
+    const text = el.textContent;
+    el.innerHTML = '';
+    el.dataset.ransom = '1';
+    let last = -1;
+    const tokens = text.split(/(\s+)/);
+    for (const tok of tokens) {
+      if (/^\s+$/.test(tok)) { const sp = document.createElement('span'); sp.innerHTML = '&nbsp;'; sp.style.display = 'inline-block'; sp.style.width = '0.32em'; el.appendChild(sp); continue; }
+      const w = document.createElement('span');
+      w.style.display = 'inline-block';
+      w.style.whiteSpace = 'nowrap';
+      for (const ch of tok) {
+        const s = document.createElement('span');
+        s.className = 'rc';
+        s.textContent = ch;
+        const palette = Math.random() < 0.6 ? BRIGHT : LIGHT_PASTELS;
+        let idx; do { idx = Math.floor(Math.random() * palette.length); } while (idx === last && palette.length > 1); last = idx;
+        s.style.color = palette[idx];
+        s.style.fontFamily = HC_FONTS[Math.floor(Math.random() * HC_FONTS.length)];
+        const scale = Math.random() < 0.15 ? (0.8 + Math.random()*0.15) : (Math.random() < 0.85 ? 0.95 + Math.random()*0.15 : 1.1 + Math.random()*0.2);
+        s.style.fontSize = (scale * 100) + '%';
+        s.style.transform = 'rotate(' + ((Math.random()-0.5)*5) + 'deg)';
+        s.style.display = 'inline-block';
+        w.appendChild(s);
+      }
+      el.appendChild(w);
+    }
+  }
+  function run() {
+    document.querySelectorAll('h1, h2, h3, .hero-title, .section-title, .tagline, .project-header h1').forEach(ransomify);
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+  else setTimeout(run, 300);
+})();
+</script>
+
+<script>
+(function(){
+  const slug = document.body.dataset.projectSlug;
+  if (!slug) return;
+  fetch(`/am-gallery/${slug}/slot-manifest.json`)
+    .then(r => r.ok ? r.json() : null)
+    .then(manifest => {
+      if (!manifest) return;
+      // Hero
+      const heroHolder = document.querySelector('.hero-frame .hero-pending');
+      if (manifest.hero && heroHolder) {
+        const img = document.createElement('img');
+        img.src = `/am-gallery/${slug}/${encodeURIComponent(manifest.hero)}`;
+        img.className = 'hero-img';
+        img.loading = 'eager';
+        img.alt = document.title;
+        heroHolder.replaceWith(img);
+      }
+      // For each section with data-sq-slot, render its assigned images
+      document.querySelectorAll('section[data-sq-slot]').forEach(sec => {
+        const slotName = sec.getAttribute('data-sq-slot');
+        const images = (manifest.slots && manifest.slots[slotName]) || [];
+        if (images.length === 0) return;
+        // Remove the placeholder-note inside this section
+        const ph = sec.querySelector('.placeholder-note');
+        if (ph) ph.remove();
+        // Add a masonry image grid
+        const grid = document.createElement('div');
+        grid.className = 'slot-gallery-grid';
+        images.forEach(fn => {
+          const wrap = document.createElement('div');
+          wrap.className = 'slot-gallery-item';
+          const img = document.createElement('img');
+          img.src = `/am-gallery/${slug}/${encodeURIComponent(fn)}`;
+          img.loading = 'lazy';
+          img.alt = '';
+          wrap.appendChild(img);
+          grid.appendChild(wrap);
+        });
+        sec.appendChild(grid);
+      });
+    })
+    .catch(() => {});
+})();
+</script>
+
+<script src="/review-toolbar.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+/* CSS companion to slot-loader.js — masonry grid for filled slots, never crops. */
+
+.slot-gallery-grid {
+  columns: 3 280px;
+  column-gap: 14px;
+  margin-top: 12px;
+}
+
+.slot-gallery-item {
+  break-inside: avoid;
+  margin-bottom: 14px;
+  background: var(--cream-deep, #EDE3CF);
+  border: 1.5px solid var(--ink, #1A1614);
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 3px 3px 0 rgba(26, 22, 20, 0.2);
+}
+
+.slot-gallery-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 700px) {
+  .slot-gallery-grid { columns: 2 160px; }
+}

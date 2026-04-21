@@ -1,0 +1,84 @@
+/* Heartcode tokens — the aesthetic spine.
+   Source of truth for color, font, spacing. */
+
+:root {
+  /* surface */
+  --cream:        #fefefe;
+  --cream-deep:   #EDE3CF;
+  --rose:         #FFE4EF;
+
+  /* ink */
+  --ink:          #1A1614;
+  --ink-soft:     #3D3530;
+
+  /* accent */
+  --pink:         #ff1493;
+  --highlighter:  #DBFF00;
+  --mint:         #00ffcc;
+  --lilac:        #C8A2F8;
+  --lavender:     #6B4F8C;
+  --lavender-soft:#B8A4D4;
+  --orange:       #FF6B35;
+  --cyan:         #89CFF0;
+  --magenta:      #ff00cc;
+  --grape:        #9B30FF;
+}
+
+/* Base */
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Space Mono', 'JetBrains Mono', monospace;
+  line-height: 1.5;
+}
+
+/* Headings use Pixelify by default.
+   Section labels use Pixelify Sans small-caps-ish. */
+h1, h2, h3, .hero-title, .section-title {
+  font-family: 'Pixelify Sans', sans-serif;
+  letter-spacing: -0.01em;
+}
+.section-label {
+  font-family: 'Pixelify Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--lavender);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.section-label::before {
+  content: "";
+  width: 24px; height: 2px;
+  background: var(--lavender);
+}
+
+/* Tagline treatment */
+.tagline {
+  color: var(--ink-soft);
+  max-width: 820px;
+  line-height: 1.7;
+}
+
+/* No-widow policy: everything except titles */
+.tagline,
+.body-text p,
+.project-name,
+.project-type,
+.pillar p,
+.placeholder-note,
+.moments-list li,
+.fpo-label,
+.stat-label {
+  text-wrap: pretty;
+}
+
+/* Heart-code shadow primitive — hard drop shadow, no blur */
+.hc-shadow {
+  box-shadow: 3px 3px 0 rgba(26, 22, 20, 0.3);
+}
+.hc-shadow-pop {
+  box-shadow: 4px 4px 0 rgba(26, 22, 20, 0.35);
+}
